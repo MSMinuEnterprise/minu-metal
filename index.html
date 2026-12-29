@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মিনু মেটাল</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#3b0764">
+<style>body{margin:0;min-height:100vh;background:#3b0764;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;box-sizing:border-box}
+input,button{font:inherit;padding:12px;border-radius:12px;border:0;width:100%;max-width:340px}button{background:#fbbf24;font-weight:700}</style></head><body>
+<img src="icon-192.png" width="110" alt="">
+<h2>মিনু মেটাল ইন্ডাস্ট্রিজ</h2>
+<input id="link" placeholder="অ্যাপের লিংক পেস্ট করুন (শেষে /exec)">
+<button id="save">লিংক সেভ করুন</button>
+<button id="open">অ্যাপ খুলুন</button>
+<p id="msg"></p>
+<script>
+const box=document.getElementById('link'),msg=document.getElementById('msg');
+const valid=u=>u.startsWith('https://script.google.com/')&&u.endsWith('/exec');
+const saved=()=>{try{return localStorage.getItem('app')||''}catch(e){return ''}};
+box.value=saved();
+document.getElementById('save').onclick=()=>{
+  const u=box.value.trim();
+  if(!valid(u)){msg.textContent='লিংকটি ঠিক নয়';return;}
+  localStorage.setItem('app',u);msg.textContent='সেভ হয়েছে';
+};
+document.getElementById('open').onclick=()=>{if(valid(saved()))location.href=saved();else msg.textContent='আগে লিংক সেভ করুন';};
+// আইকন থেকে খুললে সরাসরি অ্যাপে
+if(matchMedia('(display-mode: standalone)').matches&&valid(saved()))location.replace(saved());
+</script></body></html>
