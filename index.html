@@ -15,13 +15,22 @@ input,button{font:inherit;padding:12px;border-radius:12px;border:0;width:100%;ma
 const box=document.getElementById('link'),msg=document.getElementById('msg');
 const valid=u=>u.startsWith('https://script.google.com/')&&u.endsWith('/exec');
 const saved=()=>{try{return localStorage.getItem('app')||''}catch(e){return ''}};
+// অ্যাপটি এই পাতার ভেতরেই খোলে, তাই Google-এর বার ও ঠিকানার বার আসে না
+function show(){
+  const f=document.createElement('iframe');
+  f.src=saved();f.title='মিনু মেটাল';f.allow='clipboard-read; clipboard-write';
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';
+  document.body.replaceChildren(f);
+  document.body.style.padding='0';
+}
 box.value=saved();
 document.getElementById('save').onclick=()=>{
   const u=box.value.trim();
   if(!valid(u)){msg.textContent='লিংকটি ঠিক নয়';return;}
-  localStorage.setItem('app',u);msg.textContent='সেভ হয়েছে';
+  localStorage.setItem('app',u);show();
 };
 document.getElementById('open').onclick=()=>{if(valid(saved()))location.href=saved();else msg.textContent='আগে লিংক সেভ করুন';};
-// আইকন থেকে খুললে সরাসরি অ্যাপে
-if(matchMedia('(display-mode: standalone)').matches&&valid(saved()))location.replace(saved());
+document.getElementById('open').textContent='সরাসরি খুলুন (সমস্যা হলে)';
+// লিংক বদলাতে ঠিকানার শেষে ?setup যোগ করুন
+if(valid(saved())&&!location.search.includes('setup'))show();
 </script></body></html>
